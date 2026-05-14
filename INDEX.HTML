@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>UrbanKicks - Suscripción</title>
+
+    <!-- EMAILJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- ICONOS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(
+          135deg,
+          #0f172a,
+          #1e3a8a,
+          #2563eb,
+          #38bdf8
+        );
+
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+
+        overflow: hidden;
+      }
+
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* EFECTO BLUR CIRCULOS */
+      .blur {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.5;
+      }
+
+      .blur1 {
+        width: 300px;
+        height: 300px;
+        background: #60a5fa;
+        top: -50px;
+        left: -50px;
+      }
+
+      .blur2 {
+        width: 250px;
+        height: 250px;
+        background: #9333ea;
+        bottom: -50px;
+        right: -50px;
+      }
+
+      .container {
+        position: relative;
+        z-index: 10;
+
+        width: 420px;
+
+        padding: 45px;
+
+        border-radius: 30px;
+
+        background: rgba(255, 255, 255, 0.12);
+
+        backdrop-filter: blur(15px);
+
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+        text-align: center;
+
+        animation: fadeUp 1s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo {
+        font-size: 38px;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 10px;
+      }
+
+      .logo span {
+        color: #93c5fd;
+      }
+
+      h1 {
+        color: white;
+        margin-bottom: 10px;
+        font-size: 30px;
+      }
+
+      p {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 30px;
+        line-height: 1.5;
+      }
+
+      .input-group {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .input-group i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+      }
+
+      input {
+        width: 100%;
+        padding: 16px 16px 16px 45px;
+
+        border-radius: 15px;
+        border: none;
+
+        outline: none;
+
+        background: rgba(255, 255, 255, 0.15);
+
+        color: white;
+
+        font-size: 16px;
+
+        transition: 0.3s;
+      }
+
+      input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      input:focus {
+        background: rgba(255, 255, 255, 0.25);
+        transform: scale(1.02);
+      }
+
+      button {
+        width: 100%;
+        padding: 16px;
+
+        border: none;
+        border-radius: 15px;
+
+        background: white;
+
+        color: #2563eb;
+
+        font-size: 16px;
+        font-weight: bold;
+
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        transform: translateY(-3px) scale(1.02);
+
+        background: #dbeafe;
+
+        box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+      }
+
+      .success {
+        margin-top: 20px;
+        color: #86efac;
+        font-weight: bold;
+      }
+
+      .error {
+        margin-top: 20px;
+        color: #fca5a5;
+        font-weight: bold;
+      }
+
+      .footer {
+        margin-top: 25px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      @media (max-width: 500px) {
+        .container {
+          width: 90%;
+          padding: 35px 25px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="blur blur1"></div>
+    <div class="blur blur2"></div>
+
+    <div class="container">
+      <div class="logo">Urban<span>Kicks</span></div>
+
+      <h1>Únete a la comunidad</h1>
+
+      <p>
+        Recibe descuentos exclusivos, nuevos lanzamientos y promociones
+        especiales directamente en tu correo.
+      </p>
+
+      <form id="subscribeForm">
+        <div class="input-group">
+          <i class="fa-solid fa-envelope"></i>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Ingresa tu correo"
+            required
+          />
+        </div>
+
+        <button type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          Suscribirme
+        </button>
+      </form>
+
+      <div id="message"></div>
+
+      <div class="footer">
+        © 2026 UrbanKicks — Sneakers & Streetwear
+      </div>
+    </div>
+
+    <script>
+      // INICIALIZAR EMAILJS
+      emailjs.init("jVXkzWtelBT8oyHCF");
+
+      const form = document.getElementById("subscribeForm");
+      const message = document.getElementById("message");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const userEmail = document.getElementById("email").value;
+
+        const templateParams = {
+          user_email: userEmail,
+        };
+
+        emailjs
+          .send("service_sd4w57k", "template_49898sv", templateParams)
+
+          .then(function () {
+            message.innerHTML = `
+              <p class="success">
+                ¡Suscripción exitosa! 🚀
+              </p>
+            `;
+
+            form.reset();
+          })
+
+          .catch(function (error) {
+            message.innerHTML = `
+              <p class="error">
+                Error al enviar el correo ❌
+              </p>
+            `;
+
+            console.log(error);
+          });
+      });
+    </script>
+  </body>
+</html><!--  -->
